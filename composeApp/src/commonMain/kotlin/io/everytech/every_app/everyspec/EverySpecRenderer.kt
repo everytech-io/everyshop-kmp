@@ -2,13 +2,17 @@ package io.everytech.every_app.everyspec
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -48,15 +52,25 @@ object EverySpecRenderer {
         navController: EveryNavController,
         modifier: Modifier = Modifier
     ) {
-        Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
+        // If root component is LazyColumn, render directly (it handles its own scrolling)
+        if (screen.content is EverySpecComponent.LazyColumn) {
             RenderComponent(
                 component = screen.content,
                 navController = navController
             )
+        } else {
+            // For other components, wrap in scrollable Column
+            Column(
+                modifier = modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp)
+            ) {
+                RenderComponent(
+                    component = screen.content,
+                    navController = navController
+                )
+            }
         }
     }
     
@@ -171,6 +185,13 @@ object EverySpecRenderer {
         navController: EveryNavController
     ) {
         LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 16.dp,
+                bottom = 16.dp  // Bottom padding to prevent cutoff
+            ),
             verticalArrangement = Arrangement.spacedBy(component.spacing.dp)
         ) {
             items(component.items, key = { it.id }) { item ->

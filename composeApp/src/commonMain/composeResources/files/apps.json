@@ -17,6 +17,78 @@
       "startScreen": "todo_list",
       "author": "EveryApp Team",
       "version": "1.0.0"
+    },
+    {
+      "id": "weather_app",
+      "name": "Weather Forecast",
+      "description": "Check the weather in your area",
+      "icon": null,
+      "startScreen": "weather_home",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "notes_app",
+      "name": "Quick Notes",
+      "description": "Take notes on the go",
+      "icon": null,
+      "startScreen": "notes_list",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "calculator_app",
+      "name": "Calculator",
+      "description": "Simple calculator for quick math",
+      "icon": null,
+      "startScreen": "calculator",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "timer_app",
+      "name": "Timer & Stopwatch",
+      "description": "Track time with precision",
+      "icon": null,
+      "startScreen": "timer_home",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fitness_app",
+      "name": "Fitness Tracker",
+      "description": "Track your workouts and progress",
+      "icon": null,
+      "startScreen": "fitness_home",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "recipe_app",
+      "name": "Recipe Book",
+      "description": "Discover and save delicious recipes",
+      "icon": null,
+      "startScreen": "recipe_list",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "budget_app",
+      "name": "Budget Planner",
+      "description": "Manage your finances effectively",
+      "icon": null,
+      "startScreen": "budget_home",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "habit_app",
+      "name": "Habit Tracker",
+      "description": "Build better habits daily",
+      "icon": null,
+      "startScreen": "habit_list",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
     }
   ]
 }

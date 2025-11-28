@@ -80,8 +80,12 @@ fun HomeScreen(
                 
                 LazyColumn(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(top = 16.dp),
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(
+                        top = 16.dp,
+                        bottom = 16.dp
+                    ),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(state.apps, key = { it.id }) { app ->

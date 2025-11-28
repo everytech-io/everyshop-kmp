@@ -125,6 +125,181 @@
             ]
           }
         ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_4",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_4",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_4",
+                "text": "Wireless Keyboard & Mouse Combo",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_4",
+                "text": "$129.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_4",
+                "text": "Ergonomic design for all-day comfort",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_5",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_5",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_5",
+                "text": "4K Webcam",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_5",
+                "text": "$199.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_5",
+                "text": "Crystal clear video for meetings",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_6",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_6",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_6",
+                "text": "USB-C Hub 7-in-1",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_6",
+                "text": "$59.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_6",
+                "text": "Expand your laptop connectivity",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_7",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_7",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_7",
+                "text": "Laptop Stand Aluminum",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_7",
+                "text": "$49.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_7",
+                "text": "Improve posture and cooling",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_8",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_8",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_8",
+                "text": "Wireless Charging Pad",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_8",
+                "text": "$39.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_8",
+                "text": "Fast charging for all devices",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
