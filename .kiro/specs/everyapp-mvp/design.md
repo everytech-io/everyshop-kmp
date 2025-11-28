@@ -18,6 +18,46 @@ EveryUI is the opinionated design system built on top of Material 3, optimized f
 - **Consistent Naming**: All components follow `Every*` naming convention (EveryButton, EveryCard, EveryText, etc.)
 - **Configuration Classes**: Component behavior controlled via `Every*Config` classes with sensible defaults
 
+### EveryAppSandbox - Mini-App Container
+
+EveryAppSandbox is the container that hosts mini-apps within the EveryApp platform. It provides:
+
+**Core Features:**
+- **Isolated Navigation**: Each mini-app has its own navigation stack
+- **Host-Controlled Menu**: A [⋯] menu always visible for exit, reload, settings
+- **Smart Back Handling**: Pop within mini-app, exit at root screen
+- **SDUI Screen Rendering**: Screens defined via JSON, rendered with EveryUI components
+
+**Visual Layout:**
+```
+┌─────────────────────────────────────────┐
+│  [←]     Mini-App Title           [⋯]  │  ← App Bar
+│   ↑              ↑                  ↑   │
+│ Mini-app      Mini-app           Host   │
+│ (back/close)  (title)          (menu)   │
+├─────────────────────────────────────────┤
+│                                         │
+│         SDUI Content Area               │
+│    (EveryUI components rendered)        │
+│                                         │
+├─────────────────────────────────────────┤
+│  [Optional FAB]    [Optional BottomBar] │
+└─────────────────────────────────────────┘
+```
+
+**Host Menu Options:**
+| Action | Description |
+|--------|-------------|
+| Close | Exit mini-app, return to host |
+| Reload | Refresh mini-app from start |
+| About | Mini-app info (version, author) |
+
+**Navigation Actions:**
+- `PUSH` - Navigate to new screen within mini-app
+- `POP` - Go back (at root = exit to host)
+- `REPLACE` - Replace current screen
+- `POP_TO_ROOT` - Clear stack, go to first screen
+
 ## Architecture
 
 ### High-Level Architecture

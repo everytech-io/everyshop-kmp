@@ -46,15 +46,29 @@
   - Use Material 3 components (Card, Text, Icon) for layout
   - _Requirements: 2.1, 2.2, 2.3, 3.1, 3.2, 3.3_
 
-- [ ] 4. Implement data models and repository structure
+- [ ] 4. Implement EveryAppSandbox and screen components
+  - Create `EveryAppSandbox` composable with navigation container
+  - Create `EveryAppBar` with back button and host menu [⋯]
+  - Create `EveryAppMenu` dropdown with Close, Reload, About options
+  - Create `EveryNavController` interface for mini-app navigation
+  - Implement smart back handling (pop within app, exit at root)
+  - Add comprehensive KDocs to all public APIs
+  - _Requirements: 5.2, 5.6, 9.5, 9.6_
+
+- [ ] 4.1. Implement data models for SDUI
   - Create App data class (id, name, description, icon, sduiDefinitionPath)
-  - Create Product data class (id, title, description, price, imageUrl, vendor)
-  - Create SDUIComponent sealed interface with all component types (Button, Text, Image, Card, Column, Row, LazyColumn)
-  - Create Action and ActionType for navigation
-  - Create SDUIScreen data class
-  - Create AppRepository interface and LocalAppRepository implementation
-  - Create SDUIRepository interface and LocalSDUIRepository implementation
-  - _Requirements: 1.1, 1.2, 9.3_
+  - Create SDUIScreen data class (id, title, appBar, content, fab, bottomBar)
+  - Create SDUIComponent sealed interface (Button, Text, Image, Card, Column, Row, LazyColumn)
+  - Create EveryNavAction sealed class (Push, Pop, Replace, PopToRoot, ExitApp)
+  - Add comprehensive KDocs to all models
+  - _Requirements: 1.1, 1.2, 5.3_
+
+- [ ] 4.2. Create mock data for testing
+  - Create MockAppRepository with sample mini-apps
+  - Create mock SDUI screen definitions for Shopify demo
+  - Include product list screen and product detail screen
+  - Test rendering with EveryAppSandbox
+  - _Requirements: 1.4, 9.1, 9.4_
 
 - [ ] 5. Create JSON data files
   - Create `composeResources/files/apps.json` with Shopify demo app entry
