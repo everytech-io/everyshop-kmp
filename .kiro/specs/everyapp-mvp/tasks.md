@@ -7,6 +7,31 @@
   - Configure Scaffold with bottom navigation
   - _Requirements: 4.1, 4.2, 4.4_
 
+- [ ] 1.1. Create EveryUI design system foundation
+  - Create `everyui/theme/EveryUiTheme.kt` with 3-color input API
+  - Create `everyui/theme/EveryColor.kt` with color generation utilities
+  - Create `everyui/theme/EveryColorScheme.kt` for full customization
+  - Add comprehensive KDocs to all public classes and functions
+  - Implement `generateColorScheme()` function for automatic Material 3 palette generation
+  - _Requirements: 4.1, 4.2, 4.4_
+
+- [ ] 1.2. Create EveryUI core components
+  - Create `everyui/components/EveryButton.kt` with minimal API surface
+  - Create `everyui/components/EveryCard.kt` with minimal API surface
+  - Create `everyui/components/EveryText.kt` with minimal API surface
+  - Create `everyui/config/EveryButtonConfig.kt` with sensible defaults
+  - Create `everyui/config/EveryCardConfig.kt` with sensible defaults
+  - Create `everyui/config/EveryTextConfig.kt` with sensible defaults
+  - Add comprehensive KDocs to all public classes and functions
+  - _Requirements: 4.1, 4.3, 4.5_
+
+- [ ] 1.3. Migrate app to use EveryUI
+  - Update App.kt to use EveryUiTheme instead of MaterialTheme
+  - Update all screens to use EveryButton, EveryCard, EveryText
+  - Update BottomNavBar to use EveryUI components
+  - Test theme switching with 3-color input
+  - _Requirements: 4.1, 4.2, 4.4_
+
 - [x] 2. Implement bottom navigation and three-tab structure
   - Create BottomNavBar component with Material 3 NavigationBar
   - Add three tabs: Home (home icon), My Apps (add icon), Profile (person icon)

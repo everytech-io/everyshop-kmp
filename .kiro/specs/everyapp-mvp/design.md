@@ -4,7 +4,19 @@
 
 EveryApp MVP is a Kotlin Multiplatform mobile application that demonstrates Server-Driven UI (SDUI) capabilities through a three-tab interface and a Shopify product listing demo. The architecture prioritizes shared code in `commonMain` with minimal platform-specific implementations, leveraging Compose Multiplatform for UI and Material 3 for design consistency.
 
-The core innovation is the SDUI renderer that interprets JSON definitions and dynamically constructs Material 3 UI components, enabling app experiences to be defined declaratively without code changes. The Shopify product listing serves as the ultimate test case, proving the platform can handle real-world e-commerce scenarios.
+The core innovation is the **EveryUI design system** - a simplified, opinionated Material 3 wrapper that enables rapid theming with just 3 color inputs while maintaining full customization options. The SDUI renderer interprets JSON definitions and dynamically constructs EveryUI components, enabling app experiences to be defined declaratively without code changes. The Shopify product listing serves as the ultimate test case, proving the platform can handle real-world e-commerce scenarios.
+
+### EveryUI Design System
+
+EveryUI is the opinionated design system built on top of Material 3, optimized for AI-assisted development:
+
+**Key Principles:**
+- **Minimal API Surface**: Expose only essential configuration options by default
+- **3-Color Theming**: Simplified theming with primary, secondary, and tertiary colors that auto-generate full Material 3 color schemes
+- **Full Customization Available**: Advanced users can override with complete Material 3 color schemes
+- **Comprehensive KDocs**: All public classes and functions must have proper KDoc documentation
+- **Consistent Naming**: All components follow `Every*` naming convention (EveryButton, EveryCard, EveryText, etc.)
+- **Configuration Classes**: Component behavior controlled via `Every*Config` classes with sensible defaults
 
 ## Architecture
 
@@ -51,11 +63,27 @@ The core innovation is the SDUI renderer that interprets JSON definitions and dy
 composeApp/
 ├── src/
 │   ├── commonMain/kotlin/io/everytech/every_app/
+│   │   ├── everyui/                      # EveryUI Design System
+│   │   │   ├── theme/
+│   │   │   │   ├── EveryUiTheme.kt      # Main theme wrapper with 3-color input
+│   │   │   │   ├── EveryColor.kt        # Color generation utilities
+│   │   │   │   ├── EveryTypography.kt   # Typography presets
+│   │   │   │   └── EveryColorScheme.kt  # Full customization option
+│   │   │   ├── components/
+│   │   │   │   ├── EveryButton.kt       # Pre-styled button component
+│   │   │   │   ├── EveryCard.kt         # Pre-styled card component
+│   │   │   │   ├── EveryText.kt         # Pre-styled text component
+│   │   │   │   ├── EveryImage.kt        # Image component with loading states
+│   │   │   │   └── EveryTextField.kt    # Input field component
+│   │   │   └── config/
+│   │   │       ├── EveryButtonConfig.kt # Button configuration (minimal API)
+│   │   │       ├── EveryCardConfig.kt   # Card configuration (minimal API)
+│   │   │       └── EveryTextConfig.kt   # Text configuration (minimal API)
 │   │   ├── ui/
 │   │   │   ├── theme/
-│   │   │   │   ├── Theme.kt              # Material 3 theme
-│   │   │   │   ├── Color.kt              # Color scheme
-│   │   │   │   └── Typography.kt         # Typography system
+│   │   │   │   ├── Theme.kt              # Legacy - to be migrated to EveryUI
+│   │   │   │   ├── Color.kt              # Legacy - to be migrated to EveryUI
+│   │   │   │   └── Typography.kt         # Legacy - to be migrated to EveryUI
 │   │   │   ├── screens/
 │   │   │   │   ├── HomeScreen.kt         # Home tab
 │   │   │   │   ├── MyAppsScreen.kt       # My Apps placeholder
@@ -98,6 +126,230 @@ composeApp/
 ```
 
 ## Components and Interfaces
+
+### EveryUI Components
+
+#### EveryUiTheme
+
+The main theme wrapper that provides simplified 3-color theming with automatic Material 3 color scheme generation.
+
+```kotlin
+/**
+ * EveryUI theme wrapper that simplifies Material 3 theming.
+ * 
+ * Provides a simplified theming API with just 3 color inputs that automatically
+ * generates a complete Material 3 color scheme. Advanced users can provide a
+ * full [EveryColorScheme] for complete customization.
+ *
+ * @param primaryColor The main brand color used for primary UI elements
+ * @param secondaryColor The accent color used for secondary UI elements
+ * @param tertiaryColor The tertiary accent color for additional emphasis
+ * @param darkTheme Whether to use dark theme. Defaults to system preference
+ * @param customColorScheme Optional full color scheme for advanced customization
+ * @param content The composable content to be themed
+ *
+ * Example:
+ * ```
+ * EveryUiTheme(
+ *     primaryColor = Color(0xFF6750A4),
+ *     secondaryColor = Color(0xFF625B71),
+ *     tertiaryColor = Color(0xFF7D5260)
+ * ) {
+ *     // Your app content
+ * }
+ * ```
+ */
+@Composable
+fun EveryUiTheme(
+    primaryColor: Color,
+    secondaryColor: Color,
+    tertiaryColor: Color,
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    customColorScheme: EveryColorScheme? = null,
+    content: @Composable () -> Unit
+)
+```
+
+#### EveryButton
+
+Pre-styled button component with minimal configuration surface.
+
+```kotlin
+/**
+ * EveryUI button component with opinionated styling.
+ *
+ * A simplified button component that wraps Material 3 Button with sensible
+ * defaults and minimal configuration options.
+ *
+ * @param text The button text to display
+ * @param onClick Callback invoked when the button is clicked
+ * @param modifier Optional modifier for the button
+ * @param config Optional configuration for advanced customization
+ *
+ * Example:
+ * ```
+ * EveryButton(
+ *     text = "Click Me",
+ *     onClick = { /* handle click */ }
+ * )
+ * ```
+ */
+@Composable
+fun EveryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    config: EveryButtonConfig = EveryButtonConfig.Default
+)
+
+/**
+ * Configuration for EveryButton component.
+ *
+ * Provides minimal configuration options with sensible defaults.
+ * Most users should use [Default] and only customize when needed.
+ *
+ * @param enabled Whether the button is enabled
+ * @param style The button style (Filled, Outlined, Text)
+ */
+data class EveryButtonConfig(
+    val enabled: Boolean = true,
+    val style: EveryButtonStyle = EveryButtonStyle.Filled
+) {
+    companion object {
+        /** Default button configuration */
+        val Default = EveryButtonConfig()
+    }
+}
+
+enum class EveryButtonStyle {
+    Filled, Outlined, Text
+}
+```
+
+#### EveryCard
+
+Pre-styled card component for content grouping.
+
+```kotlin
+/**
+ * EveryUI card component with opinionated styling.
+ *
+ * A simplified card component that wraps Material 3 Card with sensible
+ * defaults for content grouping and elevation.
+ *
+ * @param modifier Optional modifier for the card
+ * @param onClick Optional click handler for the card
+ * @param config Optional configuration for advanced customization
+ * @param content The composable content inside the card
+ *
+ * Example:
+ * ```
+ * EveryCard(
+ *     onClick = { /* handle click */ }
+ * ) {
+ *     EveryText("Card content")
+ * }
+ * ```
+ */
+@Composable
+fun EveryCard(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    config: EveryCardConfig = EveryCardConfig.Default,
+    content: @Composable ColumnScope.() -> Unit
+)
+
+/**
+ * Configuration for EveryCard component.
+ *
+ * @param elevation The card elevation level
+ */
+data class EveryCardConfig(
+    val elevation: EveryCardElevation = EveryCardElevation.Medium
+) {
+    companion object {
+        val Default = EveryCardConfig()
+    }
+}
+
+enum class EveryCardElevation {
+    None, Low, Medium, High
+}
+```
+
+#### EveryText
+
+Pre-styled text component with typography presets.
+
+```kotlin
+/**
+ * EveryUI text component with opinionated typography.
+ *
+ * A simplified text component that wraps Material 3 Text with predefined
+ * typography styles for consistency.
+ *
+ * @param text The text content to display
+ * @param modifier Optional modifier for the text
+ * @param config Optional configuration for advanced customization
+ *
+ * Example:
+ * ```
+ * EveryText(
+ *     text = "Hello World",
+ *     config = EveryTextConfig(style = EveryTextStyle.Headline)
+ * )
+ * ```
+ */
+@Composable
+fun EveryText(
+    text: String,
+    modifier: Modifier = Modifier,
+    config: EveryTextConfig = EveryTextConfig.Default
+)
+
+/**
+ * Configuration for EveryText component.
+ *
+ * @param style The text style preset
+ * @param color Optional text color override
+ */
+data class EveryTextConfig(
+    val style: EveryTextStyle = EveryTextStyle.Body,
+    val color: Color? = null
+) {
+    companion object {
+        val Default = EveryTextConfig()
+    }
+}
+
+enum class EveryTextStyle {
+    Display, Headline, Title, Body, Label
+}
+```
+
+#### EveryColor Utilities
+
+```kotlin
+/**
+ * Generates a complete Material 3 color scheme from 3 base colors.
+ *
+ * Takes primary, secondary, and tertiary colors and generates all required
+ * Material 3 color tokens including surface, background, error, and their
+ * variants for both light and dark themes.
+ *
+ * @param primary The primary brand color
+ * @param secondary The secondary accent color
+ * @param tertiary The tertiary accent color
+ * @param isDark Whether to generate dark theme colors
+ * @return Complete Material 3 ColorScheme
+ */
+fun generateColorScheme(
+    primary: Color,
+    secondary: Color,
+    tertiary: Color,
+    isDark: Boolean
+): ColorScheme
+```
 
 ### SDUI Core Components
 
@@ -633,7 +885,57 @@ Once the MVP is validated, implement:
 
 ## Implementation Notes
 
-### Material 3 Theme Setup
+### Documentation Requirements
+
+All EveryUI public classes, functions, and properties MUST include comprehensive KDoc documentation:
+
+**Required KDoc Elements:**
+- Class/function description explaining purpose and usage
+- `@param` tags for all parameters with clear descriptions
+- `@return` tag for functions that return values
+- Usage examples in code blocks for all public APIs
+- `@see` tags for related components when applicable
+
+**Example:**
+```kotlin
+/**
+ * EveryUI button component with opinionated styling.
+ *
+ * A simplified button component that wraps Material 3 Button with sensible
+ * defaults and minimal configuration options.
+ *
+ * @param text The button text to display
+ * @param onClick Callback invoked when the button is clicked
+ * @param modifier Optional modifier for the button
+ * @param config Optional configuration for advanced customization
+ * @see EveryButtonConfig
+ *
+ * Example:
+ * ```
+ * EveryButton(
+ *     text = "Click Me",
+ *     onClick = { /* handle click */ }
+ * )
+ * ```
+ */
+@Composable
+fun EveryButton(...)
+```
+
+### API Design Principles
+
+**Minimal Surface Area:**
+- Expose only essential parameters in primary constructors
+- Use config classes for advanced customization
+- Provide sensible defaults for all optional parameters
+- Keep the "happy path" simple (1-2 required parameters)
+
+**Progressive Disclosure:**
+- Basic usage should require minimal code
+- Advanced features available through config classes
+- Full Material 3 customization available when needed
+
+### EveryUI Theme Setup (Replaces Material 3 Theme Setup)
 
 ```kotlin
 @Composable
