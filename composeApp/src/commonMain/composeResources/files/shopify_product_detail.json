@@ -1,0 +1,60 @@
+{
+  "id": "product_detail",
+  "title": "Product Details",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+    "id": "detail_column",
+    "spacing": 16,
+    "children": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "detail_title",
+        "text": "Product Name",
+        "textStyle": "DISPLAY"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "detail_price",
+        "text": "$299.99",
+        "textStyle": "HEADLINE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_1",
+        "height": 16
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "detail_description_label",
+        "text": "Description",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "detail_description",
+        "text": "This is a detailed description of the product. It includes all the features and specifications that make this product great.",
+        "textStyle": "BODY"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_2",
+        "height": 24
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "add_to_cart_btn",
+        "text": "Add to Cart",
+        "buttonStyle": "FILLED"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "back_btn",
+        "text": "Back to Products",
+        "buttonStyle": "OUTLINED",
+        "action": {
+          "actionType": "POP"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "apps": [
+    {
+      "id": "shopify_demo",
+      "name": "Shopify Products",
+      "description": "Browse products from a Shopify store",
+      "icon": null,
+      "startScreen": "product_list",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "todo_app",
+      "name": "Todo List",
+      "description": "Simple task management app",
+      "icon": null,
+      "startScreen": "todo_list",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    },
+    {
+      "id": "weather_app",
+      "name": "Weather",
+      "description": "Check the weather forecast",
+      "icon": null,
+      "startScreen": "weather_home",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
+    }
+  ]
+}

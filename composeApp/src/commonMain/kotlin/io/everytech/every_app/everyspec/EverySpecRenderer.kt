@@ -1,4 +1,4 @@
-package io.everytech.every_app.sdui
+package io.everytech.every_app.everyspec
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,12 +12,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import io.everytech.every_app.data.models.ActionType
-import io.everytech.every_app.data.models.ButtonStyle
-import io.everytech.every_app.data.models.SDUIAction
-import io.everytech.every_app.data.models.SDUIComponent
-import io.everytech.every_app.data.models.SDUIScreen
-import io.everytech.every_app.data.models.TextStyle
+import io.everytech.every_app.data.models.EverySpecAction
+import io.everytech.every_app.data.models.EverySpecComponent
+import io.everytech.every_app.data.models.EverySpecScreen
 import io.everytech.every_app.everyui.components.EveryButton
 import io.everytech.every_app.everyui.components.EveryCard
 import io.everytech.every_app.everyui.components.EveryText
@@ -25,22 +22,21 @@ import io.everytech.every_app.everyui.config.EveryButtonConfig
 import io.everytech.every_app.everyui.config.EveryButtonStyle
 import io.everytech.every_app.everyui.config.EveryTextConfig
 import io.everytech.every_app.everyui.config.EveryTextStyle
-import io.everytech.every_app.everyui.sandbox.EveryNavAction
 import io.everytech.every_app.everyui.sandbox.EveryNavController
 
 /**
- * Renders SDUI screen definitions using EveryUI components.
+ * Renders EverySpec screen definitions using EveryUI components.
  *
- * The renderer takes SDUI JSON-like data models and converts them into
+ * The renderer takes EverySpec JSON-like data models and converts them into
  * Compose UI using the EveryUI design system components.
  *
- * @see SDUIScreen
- * @see SDUIComponent
+ * @see EverySpecScreen
+ * @see EverySpecComponent
  */
-object SDUIRenderer {
+object EverySpecRenderer {
     
     /**
-     * Render a complete SDUI screen.
+     * Render a complete EverySpec screen.
      *
      * @param screen The screen definition to render
      * @param navController Navigation controller for handling actions
@@ -48,7 +44,7 @@ object SDUIRenderer {
      */
     @Composable
     fun RenderScreen(
-        screen: SDUIScreen,
+        screen: EverySpecScreen,
         navController: EveryNavController,
         modifier: Modifier = Modifier
     ) {
@@ -65,36 +61,37 @@ object SDUIRenderer {
     }
     
     /**
-     * Render a single SDUI component.
+     * Render a single EverySpec component.
      *
      * @param component The component to render
      * @param navController Navigation controller for handling actions
      */
     @Composable
     fun RenderComponent(
-        component: SDUIComponent,
+        component: EverySpecComponent,
         navController: EveryNavController
     ) {
         when (component) {
-            is SDUIComponent.Text -> RenderText(component)
-            is SDUIComponent.Button -> RenderButton(component, navController)
-            is SDUIComponent.Card -> RenderCard(component, navController)
-            is SDUIComponent.Column -> RenderColumn(component, navController)
-            is SDUIComponent.Row -> RenderRow(component, navController)
-            is SDUIComponent.LazyColumn -> RenderLazyColumn(component, navController)
-            is SDUIComponent.Image -> RenderImage(component)
-            is SDUIComponent.Spacer -> RenderSpacer(component)
+            is EverySpecComponent.Text -> RenderText(component)
+            is EverySpecComponent.Button -> RenderButton(component, navController)
+            is EverySpecComponent.Card -> RenderCard(component, navController)
+            is EverySpecComponent.Column -> RenderColumn(component, navController)
+            is EverySpecComponent.Row -> RenderRow(component, navController)
+            is EverySpecComponent.LazyColumn -> RenderLazyColumn(component, navController)
+            is EverySpecComponent.Image -> RenderImage(component)
+            is EverySpecComponent.Spacer -> RenderSpacer(component)
         }
     }
     
     @Composable
-    private fun RenderText(component: SDUIComponent.Text) {
-        val style = when (component.style) {
-            TextStyle.DISPLAY -> EveryTextStyle.Display
-            TextStyle.HEADLINE -> EveryTextStyle.Headline
-            TextStyle.TITLE -> EveryTextStyle.Title
-            TextStyle.BODY -> EveryTextStyle.Body
-            TextStyle.LABEL -> EveryTextStyle.Label
+    private fun RenderText(component: EverySpecComponent.Text) {
+        val style = when (component.textStyle.uppercase()) {
+            "DISPLAY" -> EveryTextStyle.Display
+            "HEADLINE" -> EveryTextStyle.Headline
+            "TITLE" -> EveryTextStyle.Title
+            "BODY" -> EveryTextStyle.Body
+            "LABEL" -> EveryTextStyle.Label
+            else -> EveryTextStyle.Body
         }
         
         EveryText(
@@ -105,13 +102,14 @@ object SDUIRenderer {
     
     @Composable
     private fun RenderButton(
-        component: SDUIComponent.Button,
+        component: EverySpecComponent.Button,
         navController: EveryNavController
     ) {
-        val style = when (component.style) {
-            ButtonStyle.FILLED -> EveryButtonStyle.Filled
-            ButtonStyle.OUTLINED -> EveryButtonStyle.Outlined
-            ButtonStyle.TEXT -> EveryButtonStyle.Text
+        val style = when (component.buttonStyle.uppercase()) {
+            "FILLED" -> EveryButtonStyle.Filled
+            "OUTLINED" -> EveryButtonStyle.Outlined
+            "TEXT" -> EveryButtonStyle.Text
+            else -> EveryButtonStyle.Filled
         }
         
         EveryButton(
@@ -124,7 +122,7 @@ object SDUIRenderer {
     
     @Composable
     private fun RenderCard(
-        component: SDUIComponent.Card,
+        component: EverySpecComponent.Card,
         navController: EveryNavController
     ) {
         EveryCard(
@@ -141,7 +139,7 @@ object SDUIRenderer {
     
     @Composable
     private fun RenderColumn(
-        component: SDUIComponent.Column,
+        component: EverySpecComponent.Column,
         navController: EveryNavController
     ) {
         Column(
@@ -155,7 +153,7 @@ object SDUIRenderer {
     
     @Composable
     private fun RenderRow(
-        component: SDUIComponent.Row,
+        component: EverySpecComponent.Row,
         navController: EveryNavController
     ) {
         Row(
@@ -169,7 +167,7 @@ object SDUIRenderer {
     
     @Composable
     private fun RenderLazyColumn(
-        component: SDUIComponent.LazyColumn,
+        component: EverySpecComponent.LazyColumn,
         navController: EveryNavController
     ) {
         LazyColumn(
@@ -182,7 +180,7 @@ object SDUIRenderer {
     }
     
     @Composable
-    private fun RenderImage(component: SDUIComponent.Image) {
+    private fun RenderImage(component: EverySpecComponent.Image) {
         // TODO: Implement image loading with Coil
         EveryText(
             text = "[Image: ${component.url}]",
@@ -191,27 +189,27 @@ object SDUIRenderer {
     }
     
     @Composable
-    private fun RenderSpacer(component: SDUIComponent.Spacer) {
+    private fun RenderSpacer(component: EverySpecComponent.Spacer) {
         Spacer(modifier = Modifier.height(component.height.dp))
     }
     
-    private fun handleAction(action: SDUIAction?, navController: EveryNavController) {
+    private fun handleAction(action: EverySpecAction?, navController: EveryNavController) {
         action ?: return
         
-        when (action.type) {
-            ActionType.PUSH -> {
+        when (action.actionType.uppercase()) {
+            "PUSH" -> {
                 action.destination?.let { dest ->
                     navController.push(dest, action.data.mapValues { it.value as Any })
                 }
             }
-            ActionType.POP -> navController.pop()
-            ActionType.REPLACE -> {
+            "POP" -> navController.pop()
+            "REPLACE" -> {
                 action.destination?.let { dest ->
                     navController.replace(dest, action.data.mapValues { it.value as Any })
                 }
             }
-            ActionType.POP_TO_ROOT -> navController.popToRoot()
-            ActionType.EXIT_APP -> navController.pop() // Will trigger exit at root
+            "POP_TO_ROOT" -> navController.popToRoot()
+            "EXIT_APP" -> navController.pop() // Will trigger exit at root
         }
     }
 }

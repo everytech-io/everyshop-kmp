@@ -1,10 +1,12 @@
 package io.everytech.every_app.data.models
 
+import kotlinx.serialization.Serializable
+
 /**
  * Represents a mini-app in the EveryApp platform.
  *
  * Mini-apps are self-contained applications that run within the EveryAppSandbox.
- * They are defined by SDUI JSON files and rendered using EveryUI components.
+ * They are defined by EverySpec JSON files and rendered using EveryUI components.
  *
  * @param id Unique identifier for the app
  * @param name Display name shown in the app list
@@ -26,6 +28,7 @@ package io.everytech.every_app.data.models
  * )
  * ```
  */
+@Serializable
 data class App(
     val id: String,
     val name: String,
@@ -34,4 +37,12 @@ data class App(
     val startScreen: String,
     val author: String = "Unknown",
     val version: String = "1.0.0"
+)
+
+/**
+ * Wrapper for the apps list JSON response.
+ */
+@Serializable
+data class AppsResponse(
+    val apps: List<App>
 )

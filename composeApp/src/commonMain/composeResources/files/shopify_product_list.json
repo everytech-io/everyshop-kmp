@@ -1,0 +1,131 @@
+{
+  "id": "product_list",
+  "title": "Products",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.LazyColumn",
+    "id": "product_list_column",
+    "spacing": 12,
+    "items": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_1",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail",
+          "data": {
+            "productId": "1",
+            "title": "Premium Wireless Headphones",
+            "price": "$299.99"
+          }
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_1",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_1",
+                "text": "Premium Wireless Headphones",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_1",
+                "text": "$299.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_1",
+                "text": "High-quality audio with noise cancellation",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_2",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail",
+          "data": {
+            "productId": "2",
+            "title": "Smart Watch Pro",
+            "price": "$449.99"
+          }
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_2",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_2",
+                "text": "Smart Watch Pro",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_2",
+                "text": "$449.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_2",
+                "text": "Track your fitness and stay connected",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "product_card_3",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "product_detail",
+          "data": {
+            "productId": "3",
+            "title": "Portable Bluetooth Speaker",
+            "price": "$79.99"
+          }
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "product_content_3",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_title_3",
+                "text": "Portable Bluetooth Speaker",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_price_3",
+                "text": "$79.99",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "product_desc_3",
+                "text": "Powerful sound in a compact design",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

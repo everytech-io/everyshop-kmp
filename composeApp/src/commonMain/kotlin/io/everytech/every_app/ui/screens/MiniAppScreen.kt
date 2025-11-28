@@ -2,21 +2,28 @@ package io.everytech.every_app.ui.screens
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import io.everytech.every_app.data.mock.MockData
+import io.everytech.every_app.everyspec.EverySpecRenderer
 import io.everytech.every_app.everyui.components.EveryText
 import io.everytech.every_app.everyui.config.EveryTextConfig
 import io.everytech.every_app.everyui.config.EveryTextStyle
 import io.everytech.every_app.everyui.sandbox.EveryAppSandbox
-import io.everytech.every_app.sdui.SDUIRenderer
+import io.everytech.every_app.ui.viewmodel.AppState
+import io.everytech.every_app.ui.viewmodel.MiniAppViewModel
+import io.everytech.every_app.ui.viewmodel.ScreenState
 
 /**
  * Screen that hosts a mini-app within EveryAppSandbox.
  *
- * This screen loads a mini-app by ID and renders it using the SDUI system.
+ * This screen loads a mini-app by ID and renders it using the EverySpec system.
  * The EveryAppSandbox provides navigation, app bar, and host menu.
  *
  * @param appId The ID of the mini-app to load
@@ -25,51 +32,88 @@ import io.everytech.every_app.sdui.SDUIRenderer
 @Composable
 fun MiniAppScreen(
     appId: String,
-    navController: NavController
+    navController: NavController,
+    viewModel: MiniAppViewModel = viewModel { MiniAppViewModel() }
 ) {
-    val app = MockData.apps.find { it.id == appId }
+    val appState by viewModel.appState.collectAsState()
+    val screenState by viewModel.screenState.collectAsState()
     
-    if (app == null) {
-        // App not found
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            EveryText(
-                text = "App not found: $appId",
-                config = EveryTextConfig(style = EveryTextStyle.Headline)
-            )
-        }
-        return
+    LaunchedEffect(appId) {
+        viewModel.loadApp(appId)
     }
     
-    EveryAppSandbox(
-        appId = app.id,
-        appName = app.name,
-        startScreen = app.startScreen,
-        onExitApp = {
-            navController.popBackStack()
-        },
-        screenTitleProvider = { screenId ->
-            MockData.getScreenTitle(app.id, screenId)
+    when (val state = appState) {
+        is AppState.Loading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
         }
-    ) { sandboxNavController, currentScreen ->
-        val screen = MockData.getScreen(app.id, currentScreen)
         
-        if (screen != null) {
-            SDUIRenderer.RenderScreen(
-                screen = screen,
-                navController = sandboxNavController
-            )
-        } else {
+        is AppState.Error -> {
             Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
                 EveryText(
-                    text = "Screen not found: $currentScreen",
-                    config = EveryTextConfig(style = EveryTextStyle.Body)
+                    text = state.message,
+                    config = EveryTextConfig(style = EveryTextStyle.Headline)
                 )
+            }
+        }
+        
+        is AppState.Success -> {
+            val app = state.app
+            
+            EveryAppSandbox(
+                appId = app.id,
+                appName = app.name,
+                startScreen = app.startScreen,
+                onExitApp = {
+                    navController.popBackStack()
+                },
+                screenTitleProvider = { screenId ->
+                    when (val screenState = screenState) {
+                        is ScreenState.Success -> screenState.screen.title
+                        else -> app.name
+                    }
+                }
+            ) { sandboxNavController, currentScreen ->
+                LaunchedEffect(currentScreen) {
+                    viewModel.loadScreen(app.id, currentScreen)
+                }
+                
+                when (val state = screenState) {
+                    is ScreenState.Loading -> {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator()
+                        }
+                    }
+                    
+                    is ScreenState.Error -> {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            EveryText(
+                                text = state.message,
+                                config = EveryTextConfig(style = EveryTextStyle.Body)
+                            )
+                        }
+                    }
+                    
+                    is ScreenState.Success -> {
+                        EverySpecRenderer.RenderScreen(
+                            screen = state.screen,
+                            navController = sandboxNavController
+                        )
+                    }
+                }
             }
         }
     }
