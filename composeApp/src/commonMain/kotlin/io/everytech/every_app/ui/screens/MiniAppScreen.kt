@@ -11,11 +11,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import io.everytech.every_app.data.models.EverySpecFab
 import io.everytech.every_app.everyspec.EverySpecRenderer
 import io.everytech.every_app.everyui.components.EveryText
 import io.everytech.every_app.everyui.config.EveryTextConfig
 import io.everytech.every_app.everyui.config.EveryTextStyle
 import io.everytech.every_app.everyui.sandbox.EveryAppSandbox
+import io.everytech.every_app.everyui.sandbox.EveryNavController
 import io.everytech.every_app.ui.viewmodel.AppState
 import io.everytech.every_app.ui.viewmodel.MiniAppViewModel
 import io.everytech.every_app.ui.viewmodel.ScreenState
@@ -79,6 +81,15 @@ fun MiniAppScreen(
                         is ScreenState.Success -> screenState.screen.title
                         else -> app.name
                     }
+                },
+                fabProvider = {
+                    when (val state = screenState) {
+                        is ScreenState.Success -> state.screen.fab
+                        else -> null
+                    }
+                },
+                onFabClick = { sandboxNav, fab ->
+                    handleFabAction(fab, sandboxNav)
                 }
             ) { sandboxNavController, currentScreen ->
                 LaunchedEffect(currentScreen) {
@@ -116,5 +127,27 @@ fun MiniAppScreen(
                 }
             }
         }
+    }
+}
+
+
+/**
+ * Handles FAB action by executing the navigation action.
+ */
+private fun handleFabAction(fab: EverySpecFab, navController: EveryNavController) {
+    val action = fab.action
+    when (action.actionType.uppercase()) {
+        "PUSH" -> {
+            action.destination?.let { dest ->
+                navController.push(dest, action.data.mapValues { it.value as Any })
+            }
+        }
+        "POP" -> navController.pop()
+        "REPLACE" -> {
+            action.destination?.let { dest ->
+                navController.replace(dest, action.data.mapValues { it.value as Any })
+            }
+        }
+        "POP_TO_ROOT" -> navController.popToRoot()
     }
 }

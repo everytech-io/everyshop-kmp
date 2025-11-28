@@ -1,0 +1,99 @@
+{
+  "id": "todo_add",
+  "title": "Add Task",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+    "id": "add_form_column",
+    "spacing": 16,
+    "children": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "form_title",
+        "text": "Create New Task",
+        "textStyle": "HEADLINE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_1",
+        "height": 8
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "title_label",
+        "text": "Task Title",
+        "textStyle": "LABEL"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "title_input_card",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "title_placeholder",
+            "text": "Enter task title...",
+            "textStyle": "BODY"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "desc_label",
+        "text": "Description",
+        "textStyle": "LABEL"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "desc_input_card",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "desc_placeholder",
+            "text": "Enter description...",
+            "textStyle": "BODY"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "due_label",
+        "text": "Due Date",
+        "textStyle": "LABEL"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "due_input_card",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "due_placeholder",
+            "text": "Select due date...",
+            "textStyle": "BODY"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_2",
+        "height": 24
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "save_btn",
+        "text": "Save Task",
+        "buttonStyle": "FILLED",
+        "action": {
+          "actionType": "POP"
+        }
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "cancel_btn",
+        "text": "Cancel",
+        "buttonStyle": "OUTLINED",
+        "action": {
+          "actionType": "POP"
+        }
+      }
+    ]
+  }
+}

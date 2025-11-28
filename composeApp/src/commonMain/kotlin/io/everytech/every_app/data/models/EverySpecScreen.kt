@@ -17,7 +17,20 @@ import kotlinx.serialization.Serializable
 data class EverySpecScreen(
     val id: String,
     val title: String,
-    val content: EverySpecComponent
+    val content: EverySpecComponent,
+    val fab: EverySpecFab? = null
+)
+
+/**
+ * Floating Action Button configuration for a screen.
+ *
+ * @param icon Icon name (e.g., "add", "edit", "delete")
+ * @param action Action to perform when FAB is clicked
+ */
+@Serializable
+data class EverySpecFab(
+    val icon: String,
+    val action: EverySpecAction
 )
 
 /**

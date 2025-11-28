@@ -1,0 +1,170 @@
+{
+  "id": "todo_list",
+  "title": "My Tasks",
+  "fab": {
+    "icon": "add",
+    "action": {
+      "actionType": "PUSH",
+      "destination": "todo_add"
+    }
+  },
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.LazyColumn",
+    "id": "todo_list_column",
+    "spacing": 8,
+    "items": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "todo_card_1",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+            "id": "todo_row_1",
+            "spacing": 12,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+                "id": "todo_content_1",
+                "spacing": 4,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_title_1",
+                    "text": "Buy groceries",
+                    "textStyle": "TITLE"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_desc_1",
+                    "text": "Milk, eggs, bread, and vegetables",
+                    "textStyle": "BODY"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_due_1",
+                    "text": "Due: Today",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "todo_card_2",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+            "id": "todo_row_2",
+            "spacing": 12,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+                "id": "todo_content_2",
+                "spacing": 4,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_title_2",
+                    "text": "Finish project report",
+                    "textStyle": "TITLE"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_desc_2",
+                    "text": "Complete the quarterly analysis",
+                    "textStyle": "BODY"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_due_2",
+                    "text": "Due: Tomorrow",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "todo_card_3",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+            "id": "todo_row_3",
+            "spacing": 12,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+                "id": "todo_content_3",
+                "spacing": 4,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_title_3",
+                    "text": "Call mom",
+                    "textStyle": "TITLE"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_desc_3",
+                    "text": "Wish her happy birthday",
+                    "textStyle": "BODY"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_due_3",
+                    "text": "Due: Friday",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "todo_card_4",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+            "id": "todo_row_4",
+            "spacing": 12,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+                "id": "todo_content_4",
+                "spacing": 4,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_title_4",
+                    "text": "Schedule dentist appointment",
+                    "textStyle": "TITLE"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_desc_4",
+                    "text": "Regular checkup overdue",
+                    "textStyle": "BODY"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "todo_due_4",
+                    "text": "Due: Next week",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

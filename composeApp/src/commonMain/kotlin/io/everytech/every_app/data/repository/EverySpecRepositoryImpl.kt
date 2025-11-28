@@ -60,6 +60,11 @@ class EverySpecRepositoryImpl : EverySpecRepository {
                 "product_detail" -> "shopify_product_detail.json"
                 else -> throw IllegalArgumentException("Unknown screen: $screenId for app: $appId")
             }
+            "todo_app" -> when (screenId) {
+                "todo_list" -> "todo_list.json"
+                "todo_add" -> "todo_add.json"
+                else -> throw IllegalArgumentException("Unknown screen: $screenId for app: $appId")
+            }
             else -> throw IllegalArgumentException("Unknown app: $appId")
         }
     }

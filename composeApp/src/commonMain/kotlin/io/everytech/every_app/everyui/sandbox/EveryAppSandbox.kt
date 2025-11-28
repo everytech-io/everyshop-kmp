@@ -3,6 +3,15 @@ package io.everytech.every_app.everyui.sandbox
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,6 +20,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import io.everytech.every_app.data.models.EverySpecFab
 import io.everytech.every_app.everyui.theme.EveryUiTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -62,6 +73,8 @@ fun EveryAppSandbox(
     startScreen: String,
     onExitApp: () -> Unit,
     screenTitleProvider: (String) -> String = { appName },
+    fabProvider: () -> EverySpecFab? = { null },
+    onFabClick: (EveryNavController, EverySpecFab) -> Unit = { _, _ -> },
     content: @Composable (EveryNavController, String) -> Unit
 ) {
     val navController = rememberEveryNavController(
@@ -70,6 +83,7 @@ fun EveryAppSandbox(
     )
     
     var reloadKey by remember { mutableStateOf(0) }
+    val fab = fabProvider()
     
     Scaffold(
         topBar = {
@@ -84,6 +98,16 @@ fun EveryAppSandbox(
                 },
                 onAbout = { /* TODO: Show about dialog */ }
             )
+        },
+        floatingActionButton = {
+            fab?.let { fabConfig ->
+                FloatingActionButton(onClick = { onFabClick(navController, fabConfig) }) {
+                    Icon(
+                        imageVector = getFabIcon(fabConfig.icon),
+                        contentDescription = fabConfig.icon
+                    )
+                }
+            }
         }
     ) { paddingValues ->
         Column(
@@ -93,6 +117,21 @@ fun EveryAppSandbox(
         ) {
             content(navController, navController.currentScreen)
         }
+    }
+}
+
+/**
+ * Maps icon name strings to Material Icons.
+ */
+private fun getFabIcon(iconName: String): ImageVector {
+    return when (iconName.lowercase()) {
+        "add" -> Icons.Default.Add
+        "edit" -> Icons.Default.Edit
+        "delete" -> Icons.Default.Delete
+        "search" -> Icons.Default.Search
+        "share" -> Icons.Default.Share
+        "favorite" -> Icons.Default.Favorite
+        else -> Icons.Default.Add
     }
 }
 
