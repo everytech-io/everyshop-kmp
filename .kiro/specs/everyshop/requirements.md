@@ -2,19 +2,28 @@
 
 ## Introduction
 
-EveryShop is a production-ready Shopify client application built with Kotlin Multiplatform (KMP) and Compose Multiplatform. It provides a complete e-commerce experience including product browsing, cart management, checkout, and order tracking. The application leverages the Shopify Storefront API through Model Context Protocol (MCP) integration, enabling AI-assisted development and real-time API interaction.
+EveryShop is a **boilerplate template** for building Shopify mobile apps with Kotlin Multiplatform (KMP) and Compose Multiplatform. Developers clone this template, configure their Shopify credentials, and immediately have a working mobile storefront they can customize.
 
-**Scope:** EveryShop serves as both a functional Shopify client and a boilerplate template for rapidly creating custom Shopify storefronts. It includes the **EveryDesign** design system - a comprehensive, production-ready design system built on Material 3 with advanced theming, accessibility, and customization capabilities.
+**Primary Goal:** Provide a production-ready starting point that reduces Shopify mobile app development from weeks to hours. Developers get:
+- Pre-built product browsing, cart, and checkout flows
+- **EveryDesign** design system for rapid UI customization
+- Shopify API integration with MCP support for AI-assisted development
+- Complete documentation and setup guides
+- Kiro hooks for automated testing and validation
 
-The platform is optimized for AI IDE integration (Kiro, Claude, Cursor) with comprehensive documentation, MCP tooling, and development hooks that accelerate feature development and testing.
+**Scope:** This is a template/starter kit, not a finished product. It includes all the boilerplate code developers need, with clear extension points for customization. The template uses the official Shopify CLI approach (`npm init @shopify/app@latest`) for backend setup and provides the mobile frontend that connects to it.
 
 ## Glossary
 
-- **EveryShop**: The Shopify client application built with Kotlin Multiplatform
+- **EveryShop Template**: The boilerplate/starter template for building Shopify mobile apps with KMP
 - **EveryDesign**: The comprehensive design system built on Material 3 with advanced theming and component library
+- **Template User**: A developer who clones EveryShop to build their own Shopify mobile app
 - **KMP (Kotlin Multiplatform)**: Technology stack enabling shared Kotlin code across Android and iOS
 - **Compose Multiplatform**: Declarative UI framework for building cross-platform interfaces
 - **Shopify Storefront API**: GraphQL API for building custom Shopify storefronts
+- **Shopify Admin API**: GraphQL API for managing store data and operations
+- **Shopify CLI**: Official command-line tool for creating and managing Shopify apps
+- **Shopify App**: An application that extends Shopify functionality and integrates with the Shopify ecosystem
 - **MCP (Model Context Protocol)**: Protocol enabling AI assistants to interact with external tools and APIs
 - **Shopify MCP Server**: MCP server providing access to Shopify Storefront API operations
 - **Product**: An item available for purchase in the Shopify store
@@ -166,15 +175,15 @@ The platform is optimized for AI IDE integration (Kiro, Claude, Cursor) with com
 
 ### Requirement 12
 
-**User Story:** As a developer, I want comprehensive documentation and quick start guides, so that I can customize the app for my store.
+**User Story:** As a template user, I want comprehensive documentation and quick start guides, so that I can get my Shopify mobile app running in minutes.
 
 #### Acceptance Criteria
 
-1. WHEN the project is cloned THEN the system SHALL include a README with setup instructions
-2. WHEN configuring the app THEN the system SHALL provide a SETUP.md guide for Shopify API credentials
-3. WHEN customizing the design THEN the system SHALL provide a THEMING.md guide for EveryDesign customization
-4. WHEN adding features THEN the system SHALL provide steering files with architecture patterns and best practices
-5. WHEN troubleshooting THEN the system SHALL provide a TROUBLESHOOTING.md guide with common issues and solutions
+1. WHEN the template is cloned THEN the system SHALL include a README explaining this is a template and how to use it
+2. WHEN setting up THEN the system SHALL provide a SETUP_GUIDE.md with step-by-step Shopify CLI and credential configuration
+3. WHEN getting started quickly THEN the system SHALL provide a QUICK_START.md with 10-minute setup checklist
+4. WHEN customizing the design THEN the system SHALL provide a THEMING.md guide showing how to rebrand with EveryDesign
+5. WHEN extending features THEN the system SHALL provide ARCHITECTURE.md explaining the codebase structure and extension points
 
 ### Requirement 13
 
@@ -247,3 +256,27 @@ The platform is optimized for AI IDE integration (Kiro, Claude, Cursor) with com
 3. WHEN a customer removes a product from the wishlist THEN the system SHALL delete it
 4. WHEN a customer adds a wishlist item to cart THEN the system SHALL add the product to the cart
 5. WHEN wishlist data is stored THEN the system SHALL persist it locally or sync with Shopify customer metafields
+
+### Requirement 19
+
+**User Story:** As a template user, I want clear customization points and examples, so that I can easily adapt the template to my brand and requirements.
+
+#### Acceptance Criteria
+
+1. WHEN reviewing the codebase THEN the system SHALL include TODO comments marking key customization points
+2. WHEN customizing branding THEN the system SHALL provide a single configuration file for app name, colors, and logo
+3. WHEN adding custom features THEN the system SHALL provide example implementations in a /examples directory
+4. WHEN modifying API calls THEN the system SHALL provide a centralized API client with clear extension points
+5. WHEN deploying THEN the system SHALL provide scripts and documentation for app store submission
+
+### Requirement 20
+
+**User Story:** As a template user, I want the template to be minimal but complete, so that I can understand the code quickly and extend it easily.
+
+#### Acceptance Criteria
+
+1. WHEN reviewing the codebase THEN the system SHALL include only essential features without over-engineering
+2. WHEN examining components THEN the system SHALL use clear, consistent naming conventions throughout
+3. WHEN reading code THEN the system SHALL include comprehensive KDoc comments on all public APIs
+4. WHEN understanding architecture THEN the system SHALL follow standard KMP patterns (Repository, ViewModel, etc.)
+5. WHEN extending functionality THEN the system SHALL provide clear separation between template code and customization areas
