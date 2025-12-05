@@ -1,0 +1,12 @@
+{
+  "name": "Extract Shopify Branding",
+  "description": "Extract brand colors and styling from the Shopify website to update BrandConfig",
+  "trigger": {
+    "type": "manual"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Visit https://toys.everyluxe.co and extract the brand colors (primary, secondary, tertiary) from the website. Then update composeApp/src/commonMain/kotlin/io/everytech/everyshop/config/BrandConfig.kt with the extracted colors. Look for: 1) Primary brand color (main buttons, headers), 2) Secondary color (accents), 3) Tertiary color (highlights). Also extract the store name and tagline if visible."
+  },
+  "enabled": true
+}
