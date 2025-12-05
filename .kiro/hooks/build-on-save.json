@@ -1,0 +1,13 @@
+{
+  "name": "Check Compilation on Save",
+  "description": "Check for compilation errors when Kotlin files are saved (lightweight, no full build)",
+  "trigger": {
+    "type": "onFileSave",
+    "filePattern": "**/*.kt"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Check this file for compilation errors using getDiagnostics"
+  },
+  "enabled": false
+}

@@ -6,7 +6,7 @@
   - Add ProGuard rules for release builds
   - _Requirements: 13.1, 13.2, 13.3_
 
-- [ ] 2. Create configuration layer
+- [x] 2. Create configuration layer
   - Create config/BrandConfig.kt with app branding (name, colors, logo)
   - Create config/ShopifyConfig.kt to load credentials from BuildConfig
   - Create config/FeatureFlags.kt for feature toggles
@@ -19,7 +19,7 @@
   - Create everydesign/theme/Spacing.kt with spacing scale
   - _Requirements: 9.1, 9.2, 9.5_
 
-- [ ] 4. Create EveryDesign core components
+- [x] 4. Create EveryDesign core components
   - Create everydesign/components/EveryButton.kt
   - Create everydesign/components/EveryCard.kt
   - Create everydesign/components/EveryText.kt
@@ -28,7 +28,7 @@
   - Add comprehensive KDocs to all components
   - _Requirements: 9.3, 20.3_
 
-- [ ] 5. Create domain models
+- [x] 5. Create domain models
   - Create domain/model/Product.kt with all product fields
   - Create domain/model/ProductVariant.kt
   - Create domain/model/Collection.kt

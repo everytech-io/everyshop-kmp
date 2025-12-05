@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Gradle Build Checkpoint",
+  "description": "Manually verify gradlew compilation after implementing each major chunk of code. This provides a balance between fast development and build verification at key checkpoints.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "./gradlew :composeApp:assembleDebug"
+  }
+}
