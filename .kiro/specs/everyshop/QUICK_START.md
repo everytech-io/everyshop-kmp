@@ -28,17 +28,11 @@ Install the app when browser opens.
 
 1. Shopify Admin → **Settings → Apps and sales channels → Develop apps**
 2. Create app or select existing
-3. **Configuration** → Select these **Storefront API** scopes:
+3. **Configuration** → Copy-paste this into Storefront API scopes field:
 
+**📋 COPY THIS:**
 ```
-unauthenticated_read_product_listings
-unauthenticated_read_product_inventory
-unauthenticated_read_product_tags
-unauthenticated_write_checkouts
-unauthenticated_read_checkouts
-unauthenticated_read_customers
-unauthenticated_write_customers
-unauthenticated_read_content
+unauthenticated_read_product_listings, unauthenticated_read_product_inventory, unauthenticated_read_collection_listings, unauthenticated_write_checkouts, unauthenticated_read_checkouts, unauthenticated_read_customers
 ```
 
 4. **API credentials** → Copy **Storefront API access token**
