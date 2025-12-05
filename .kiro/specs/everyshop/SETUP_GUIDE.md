@@ -73,15 +73,15 @@ After installation, you'll have:
 1. In your Shopify Admin, go to: **Settings → Apps and sales channels → Develop apps**
 2. Click on your app (or create a new one if using the CLI app for admin only)
 3. Go to **Configuration** tab
-4. Under **Storefront API**, enable these scopes:
-   - `unauthenticated_read_product_listings`
-   - `unauthenticated_read_product_inventory`
-   - `unauthenticated_read_collection_listings`
-   - `unauthenticated_write_checkouts`
-   - `unauthenticated_read_checkouts`
+4. Under **Storefront API access scopes**, paste this into the text field:
+
+```
+unauthenticated_read_product_listings, unauthenticated_read_product_inventory, unauthenticated_read_collection_listings, unauthenticated_write_checkouts, unauthenticated_read_checkouts, unauthenticated_read_customers
+```
+
 5. Click **Save**
 6. Go to **API credentials** tab
-7. Copy the **Storefront API access token**
+7. Copy the **Storefront API access token** (starts with `shpat_`)
 
 ## Part 2: KMP Mobile App Setup
 

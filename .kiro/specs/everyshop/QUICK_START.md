@@ -28,10 +28,12 @@ Install the app when browser opens.
 
 1. Shopify Admin → **Settings → Apps and sales channels → Develop apps**
 2. Create app or select existing
-3. **Configuration** → Enable Storefront API scopes:
-   - `unauthenticated_read_product_listings`
-   - `unauthenticated_read_collection_listings`
-   - `unauthenticated_write_checkouts`
+3. **Configuration** → Paste these scopes in Storefront API access scopes field:
+
+```
+unauthenticated_read_product_listings, unauthenticated_read_product_inventory, unauthenticated_read_collection_listings, unauthenticated_write_checkouts, unauthenticated_read_checkouts, unauthenticated_read_customers
+```
+
 4. **API credentials** → Copy **Storefront API access token**
 
 ### 3. Configure Mobile App (2 min)
