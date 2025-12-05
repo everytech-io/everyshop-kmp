@@ -28,7 +28,7 @@
   - Add comprehensive KDocs to all components
   - _Requirements: 9.3, 20.3_
 
-- [x] 5. Create domain models
+- [ ] 5. Create domain models
   - Create domain/model/Product.kt with all product fields
   - Create domain/model/ProductVariant.kt
   - Create domain/model/Collection.kt
@@ -36,7 +36,7 @@
   - Create domain/model/Money.kt for price handling
   - _Requirements: 1.2, 2.2, 3.1, 4.1_
 
-- [ ] 6. Implement Shopify API client
+- [x] 6. Implement Shopify API client
   - Create data/api/ShopifyApiClient.kt with Ktor HTTP client
   - Create data/api/GraphQLQueries.kt with query strings
   - Implement getCollections() query
@@ -66,7 +66,7 @@
   - Implement cache expiration logic
   - _Requirements: 16.1, 16.2_
 
-- [ ] 10. Create repositories
+- [x] 10. Create repositories
   - Create data/repository/ProductRepository.kt interface
   - Implement ProductRepositoryImpl with API client and cache
   - Create data/repository/CollectionRepository.kt
