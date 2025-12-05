@@ -73,10 +73,25 @@ After installation, you'll have:
 1. In your Shopify Admin, go to: **Settings → Apps and sales channels → Develop apps**
 2. Click on your app (or create a new one if using the CLI app for admin only)
 3. Go to **Configuration** tab
-4. Under **Storefront API access scopes**, paste this into the text field:
+4. Under **Storefront API access scopes**, select these scopes:
 
+**Required Scopes (copy-paste into search or select individually):**
 ```
-unauthenticated_read_product_listings, unauthenticated_read_product_inventory, unauthenticated_read_collection_listings, unauthenticated_write_checkouts, unauthenticated_read_checkouts, unauthenticated_read_customers
+unauthenticated_read_product_listings
+unauthenticated_read_product_inventory
+unauthenticated_read_product_tags
+unauthenticated_write_checkouts
+unauthenticated_read_checkouts
+unauthenticated_read_customers
+unauthenticated_write_customers
+unauthenticated_read_content
+```
+
+**Optional (for advanced features):**
+```
+unauthenticated_read_selling_plans
+unauthenticated_read_product_pickup_locations
+unauthenticated_read_metaobjects
 ```
 
 5. Click **Save**
