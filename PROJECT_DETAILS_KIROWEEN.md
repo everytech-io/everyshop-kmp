@@ -85,4 +85,16 @@ The **EveryDesign system** provides simplified Material 3 components with opinio
 
 ---
 
+## Links
+
+**GitHub Repository:** https://github.com/everytech-io/everyshop-kmp
+
+**Quick Start Guide:** https://github.com/everytech-io/everyshop-kmp/blob/main/.kiro/specs/everyshop/QUICK_START.md
+
+**Setup Guide:** https://github.com/everytech-io/everyshop-kmp/blob/main/.kiro/specs/everyshop/SETUP_GUIDE.md
+
+**Documentation:** https://github.com/everytech-io/everyshop-kmp/blob/main/README.md
+
+---
+
 **Built with ❤️ for the Shopify developer community**
