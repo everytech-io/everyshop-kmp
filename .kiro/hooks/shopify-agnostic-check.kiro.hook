@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Shopify Store-Agnostic Validator",
+  "description": "Monitors code changes related to Shopify connectivity and ensures they remain agnostic to any specific Shopify store. Validates that no hardcoded store domains, product IDs, collection handles, or store-specific data are introduced.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "composeApp/src/commonMain/kotlin/io/everytech/everyshop/data/api/**",
+      "composeApp/src/commonMain/kotlin/io/everytech/everyshop/data/repository/**",
+      "composeApp/src/commonMain/kotlin/io/everytech/everyshop/config/**",
+      "composeApp/src/androidMain/kotlin/io/everytech/everyshop/config/**",
+      "composeApp/src/iosMain/kotlin/io/everytech/everyshop/config/**"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the code changes in the Shopify-related files and verify they are store-agnostic:\n\n1. Check for hardcoded store domains (e.g., \"mystore.myshopify.com\")\n2. Check for hardcoded product IDs or handles\n3. Check for hardcoded collection IDs or handles\n4. Verify all store-specific values come from ShopifyConfig or configuration files\n5. Ensure API queries are generic and work with any Shopify store\n6. Confirm no store-specific branding or data is hardcoded\n\nIf any violations are found, provide specific feedback on what needs to be changed to maintain store-agnostic architecture. If the code is compliant, confirm it follows the store-agnostic principles."
+  }
+}
