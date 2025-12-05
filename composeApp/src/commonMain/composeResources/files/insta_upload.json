@@ -1,0 +1,93 @@
+{
+  "id": "insta_upload",
+  "title": "New Post",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+    "id": "upload_form",
+    "spacing": 24,
+    "children": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "select_label",
+        "text": "1. Select Photo",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "photo_placeholder",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "placeholder_col",
+            "spacing": 12,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+                "id": "pad_top",
+                "height": 40
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "placeholder_icon",
+                "text": "📷",
+                "textStyle": "DISPLAY"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "placeholder_txt",
+                "text": "Tap to select from gallery",
+                "textStyle": "BODY"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+                "id": "pad_bottom",
+                "height": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "caption_label",
+        "text": "2. Write a Caption",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "caption_input_card",
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "caption_placeholder",
+            "text": "Write a caption...",
+            "textStyle": "BODY"
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+            "id": "caption_spacer",
+            "height": 40
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "share_btn",
+        "text": "Share Post",
+        "buttonStyle": "FILLED",
+        "action": {
+          "actionType": "POP"
+        }
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "cancel_btn",
+        "text": "Cancel",
+        "buttonStyle": "TEXT",
+        "action": {
+          "actionType": "POP"
+        }
+      }
+    ]
+  }
+}

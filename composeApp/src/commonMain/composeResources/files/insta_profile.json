@@ -1,0 +1,127 @@
+{
+  "id": "insta_profile",
+  "title": "My Profile",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+    "id": "profile_col",
+    "spacing": 16,
+    "children": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+        "id": "stats_row",
+        "spacing": 20,
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "avatar_col",
+            "spacing": 4,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+                "id": "avatar_placeholder",
+                "children": [
+                   {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "avatar_txt",
+                    "text": "😎",
+                    "textStyle": "DISPLAY"
+                   }
+                ]
+              }
+            ]
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "posts_stat",
+            "spacing": 2,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "stat_posts_num",
+                "text": "42",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "stat_posts_lbl",
+                "text": "Posts",
+                "textStyle": "LABEL"
+              }
+            ]
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "followers_stat",
+            "spacing": 2,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "stat_followers_num",
+                "text": "1.2k",
+                "textStyle": "HEADLINE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "stat_followers_lbl",
+                "text": "Followers",
+                "textStyle": "LABEL"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "bio_name",
+        "text": "EverySpec User",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "bio_text",
+        "text": "Digital Creator | Photography | Tech\nGenerating UIs one JSON at a time. 📱",
+        "textStyle": "BODY"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "edit_profile_btn",
+        "text": "Edit Profile",
+        "buttonStyle": "OUTLINED"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "grid_spacer",
+        "height": 16
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "posts_header",
+        "text": "Recent Posts",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+        "id": "profile_img_1",
+        "url": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+        "contentDescription": "Coding setup",
+        "aspectRatio": 1.5
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+        "id": "profile_img_2",
+        "url": "https://images.unsplash.com/photo-1550439062-609e1531270e",
+        "contentDescription": "Abstract art",
+        "aspectRatio": 1.5
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "back_btn_profile",
+        "text": "Back",
+        "buttonStyle": "TEXT",
+        "action": {
+          "actionType": "POP"
+        }
+      }
+    ]
+  }
+}

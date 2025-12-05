@@ -65,6 +65,13 @@ class EverySpecRepositoryImpl : EverySpecRepository {
                 "todo_add" -> "todo_add.json"
                 else -> throw IllegalArgumentException("Unknown screen: $screenId for app: $appId")
             }
+            "insta_clone" -> when (screenId) {
+                "insta_feed" -> "insta_feed.json"
+                "insta_detail" -> "insta_detail.json"
+                "insta_profile" -> "insta_profile.json"
+                "insta_upload" -> "insta_upload.json"
+                else -> throw IllegalArgumentException("Unknown screen: $screenId for app: $appId")
+            }
             else -> throw IllegalArgumentException("Unknown app: $appId")
         }
     }

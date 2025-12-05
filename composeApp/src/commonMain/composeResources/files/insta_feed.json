@@ -1,0 +1,201 @@
+{
+  "id": "insta_feed",
+  "title": "InstaClone",
+  "fab": {
+    "icon": "add",
+    "action": {
+      "actionType": "PUSH",
+      "destination": "insta_upload"
+    }
+  },
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.LazyColumn",
+    "id": "feed_list",
+    "spacing": 16,
+    "items": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+        "id": "top_bar_actions",
+        "spacing": 8,
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+            "id": "header_spacer",
+            "height": 0
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+            "id": "profile_nav_btn",
+            "text": "My Profile",
+            "buttonStyle": "OUTLINED",
+            "action": {
+              "actionType": "PUSH",
+              "destination": "insta_profile"
+            }
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "post_1",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "insta_detail",
+          "data": { "postId": "1" }
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "post_col_1",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+                "id": "header_1",
+                "spacing": 8,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "user_1",
+                    "text": "travel_mike",
+                    "textStyle": "TITLE"
+                  }
+                ]
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+                "id": "img_1",
+                "url": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e",
+                "contentDescription": "Sunset in mountains",
+                "aspectRatio": 1.5
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+                "id": "actions_1",
+                "spacing": 16,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "like_btn_1",
+                    "text": "❤️ 245",
+                    "textStyle": "LABEL"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "comment_btn_1",
+                    "text": "💬 12",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "caption_1",
+                "text": "The view from the hike this morning was absolutely unreal! 🏔️ #nature #hiking",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "post_2",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "insta_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "post_col_2",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+                "id": "header_2",
+                "spacing": 8,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "user_2",
+                    "text": "sarah_bakes",
+                    "textStyle": "TITLE"
+                  }
+                ]
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+                "id": "img_2",
+                "url": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+                "contentDescription": "Coffee and croissants",
+                "aspectRatio": 1.0
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+                "id": "actions_2",
+                "spacing": 16,
+                "children": [
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "like_btn_2",
+                    "text": "❤️ 892",
+                    "textStyle": "LABEL"
+                  },
+                  {
+                    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                    "id": "comment_btn_2",
+                    "text": "💬 45",
+                    "textStyle": "LABEL"
+                  }
+                ]
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "caption_2",
+                "text": "Sunday morning essentials. Freshly baked croissants and a latte. ☕🥐",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Card",
+        "id": "post_3",
+        "action": {
+          "actionType": "PUSH",
+          "destination": "insta_detail"
+        },
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+            "id": "post_col_3",
+            "spacing": 8,
+            "children": [
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "user_3",
+                "text": "urban_shotz",
+                "textStyle": "TITLE"
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+                "id": "img_3",
+                "url": "https://images.unsplash.com/photo-1449824913935-59a10b8d2000",
+                "contentDescription": "City street",
+                "aspectRatio": 1.33
+              },
+              {
+                "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+                "id": "caption_3",
+                "text": "City lights and late nights. 🚕🏙️",
+                "textStyle": "BODY"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

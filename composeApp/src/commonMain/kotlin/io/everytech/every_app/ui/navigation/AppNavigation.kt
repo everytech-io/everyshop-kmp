@@ -17,7 +17,10 @@ import io.everytech.every_app.ui.screens.MyAppsScreen
 import io.everytech.every_app.ui.screens.ProfileScreen
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    authViewModel: io.everytech.every_app.ui.viewmodel.AuthViewModel,
+    profileViewModel: io.everytech.every_app.ui.viewmodel.ProfileViewModel
+) {
     val navController = rememberNavController()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
@@ -44,7 +47,7 @@ fun AppNavigation() {
                 MyAppsScreen()
             }
             composable("profile") {
-                ProfileScreen()
+                ProfileScreen(authViewModel = authViewModel)
             }
             composable("mini_app/{appId}") { backStackEntry ->
                 val appId = backStackEntry.arguments?.getString("appId") ?: ""

@@ -89,6 +89,15 @@
       "startScreen": "habit_list",
       "author": "EveryApp Team",
       "version": "1.0.0"
+    },
+    {
+      "id": "insta_clone",
+      "name": "InstaClone",
+      "description": "Social photo sharing app",
+      "icon": null,
+      "startScreen": "insta_feed",
+      "author": "EveryApp Team",
+      "version": "1.0.0"
     }
   ]
 }

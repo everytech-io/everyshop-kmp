@@ -1,0 +1,118 @@
+{
+  "id": "insta_detail",
+  "title": "Post",
+  "content": {
+    "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+    "id": "detail_col",
+    "spacing": 16,
+    "children": [
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+        "id": "user_header",
+        "spacing": 12,
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "username",
+            "text": "travel_mike",
+            "textStyle": "HEADLINE"
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "location",
+            "text": "• Rocky Mountains",
+            "textStyle": "BODY"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Image",
+        "id": "main_image",
+        "url": "https://images.unsplash.com/photo-1472214103451-9374bd1c798e",
+        "contentDescription": "Sunset in mountains",
+        "aspectRatio": 1.0
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Row",
+        "id": "interaction_bar",
+        "spacing": 16,
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+            "id": "btn_like",
+            "text": "❤️ Like",
+            "buttonStyle": "OUTLINED"
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+            "id": "btn_share",
+            "text": "Share",
+            "buttonStyle": "TEXT"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "likes_count",
+        "text": "Liked by sarah_bakes and 244 others",
+        "textStyle": "TITLE"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "caption_full",
+        "text": "travel_mike: The view from the hike this morning was absolutely unreal! Can't wait to go back next season. 🏔️ #nature #hiking #adventure",
+        "textStyle": "BODY"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_comments",
+        "height": 12
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+        "id": "comments_label",
+        "text": "Comments",
+        "textStyle": "LABEL"
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Column",
+        "id": "comments_list",
+        "spacing": 8,
+        "children": [
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "comment_1",
+            "text": "sarah_bakes: Wow! Where is this?",
+            "textStyle": "BODY"
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "comment_2",
+            "text": "urban_shotz: Great composition!",
+            "textStyle": "BODY"
+          },
+          {
+            "__type": "io.everytech.every_app.data.models.EverySpecComponent.Text",
+            "id": "comment_3",
+            "text": "hiker_joe: Added to my bucket list.",
+            "textStyle": "BODY"
+          }
+        ]
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Spacer",
+        "id": "spacer_bottom",
+        "height": 24
+      },
+      {
+        "__type": "io.everytech.every_app.data.models.EverySpecComponent.Button",
+        "id": "back_btn",
+        "text": "Back to Feed",
+        "buttonStyle": "TEXT",
+        "action": {
+          "actionType": "POP"
+        }
+      }
+    ]
+  }
+}
