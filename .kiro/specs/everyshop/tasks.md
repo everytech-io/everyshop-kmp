@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Set up project configuration and dependencies
+- [x] 1. Set up project configuration and dependencies
   - Update gradle/libs.versions.toml with required dependencies (Ktor, Coil, Kotlinx Serialization)
   - Configure BuildConfig in composeApp/build.gradle.kts to inject Shopify credentials
   - Add ProGuard rules for release builds
