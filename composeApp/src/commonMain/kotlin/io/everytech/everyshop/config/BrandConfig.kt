@@ -20,20 +20,26 @@ import androidx.compose.ui.graphics.Color
  */
 object BrandConfig {
     /** App name displayed in UI and app stores */
-    const val APP_NAME = "EveryLuxe Toys"
+    const val APP_NAME = "EVERYLUXE TOYS"
     
-    /** Primary brand color (buttons, highlights) */
-    val PRIMARY_COLOR = Color(0xFFE91E63) // Pink for toys
+    /** Primary brand color - Black (from website theme) */
+    val PRIMARY_COLOR = Color(0xFF000000)
     
-    /** Secondary brand color (accents) */
-    val SECONDARY_COLOR = Color(0xFF9C27B0) // Purple
+    /** Secondary brand color - Dark green accent (from website theme) */
+    val SECONDARY_COLOR = Color(0xFF010E09)
     
-    /** Tertiary brand color (additional accents) */
-    val TERTIARY_COLOR = Color(0xFFFF9800) // Orange
+    /** Tertiary brand color - Light gray for backgrounds */
+    val TERTIARY_COLOR = Color(0xFFF0F0F0)
+    
+    /** Error color (from website theme) */
+    val ERROR_COLOR = Color(0xFFF44336)
     
     /** Support email for customer inquiries */
     const val SUPPORT_EMAIL = "support@everyluxe.co"
     
     /** Store tagline */
-    const val TAGLINE = "Premium Toys for Every Child"
+    const val TAGLINE = "Go-to-shop for premium collectible"
+    
+    /** Store categories */
+    val CATEGORIES = listOf("POPMART", "LABUBU", "NOMMI", "LIILA CAT", "BLIND BOX")
 }

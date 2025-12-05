@@ -1,0 +1,42 @@
+{
+  "storeName": "EVERYLUXE TOYS",
+  "tagline": "Go-to-shop for premium collectible",
+  "storeUrl": "https://toys.everyluxe.co",
+  "supportEmail": "support@everyluxe.co",
+  "colors": {
+    "primary": "#E91E63",
+    "secondary": "#9C27B0",
+    "tertiary": "#FF9800"
+  },
+  "material3Theme": {
+    "light": {
+      "primary": "#E91E63",
+      "onPrimary": "#FFFFFF",
+      "primaryContainer": "#FFD9E2",
+      "onPrimaryContainer": "#3E001D",
+      "secondary": "#9C27B0",
+      "onSecondary": "#FFFFFF",
+      "secondaryContainer": "#F3DAFF",
+      "onSecondaryContainer": "#31003D",
+      "tertiary": "#FF9800",
+      "onTertiary": "#FFFFFF",
+      "tertiaryContainer": "#FFDDB3",
+      "onTertiaryContainer": "#2E1500"
+    },
+    "dark": {
+      "primary": "#FFB1C8",
+      "onPrimary": "#5E1133",
+      "primaryContainer": "#7B2949",
+      "onPrimaryContainer": "#FFD9E2",
+      "secondary": "#E0B6FF",
+      "onSecondary": "#4F0063",
+      "secondaryContainer": "#6F008A",
+      "onSecondaryContainer": "#F3DAFF",
+      "tertiary": "#FFB951",
+      "onTertiary": "#4D2700",
+      "tertiaryContainer": "#6E3900",
+      "onTertiaryContainer": "#FFDDB3"
+    }
+  },
+  "extractedAt": "2024-12-05T00:00:00Z"
+}

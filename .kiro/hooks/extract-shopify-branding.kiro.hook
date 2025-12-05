@@ -1,0 +1,12 @@
+{
+  "name": "Extract Shopify Branding",
+  "description": "Extract branding from Shopify store and generate Material 3 theme colors",
+  "trigger": {
+    "type": "manual"
+  },
+  "action": {
+    "type": "sendMessage",
+    "message": "Query the Shopify store at toys.everyluxe.co using the Storefront API to extract: 1) Store name and description, 2) Primary domain URL. Then scrape the store's public website to extract theme colors from CSS. Generate a complete Material 3 color scheme (light and dark) from the extracted brand colors using proper color theory (tonal palettes, contrast ratios for accessibility). Create/update shopify_branding.json with: storeName, tagline, storeUrl, supportEmail, colors (primary/secondary/tertiary hex), and full material3Theme object with light/dark variants including all Material 3 color roles (primary, onPrimary, primaryContainer, onPrimaryContainer, secondary, onSecondary, secondaryContainer, onSecondaryContainer, tertiary, onTertiary, tertiaryContainer, onTertiaryContainer). Then update BrandConfig.kt and Color.kt to use these extracted colors."
+  },
+  "enabled": true
+}
