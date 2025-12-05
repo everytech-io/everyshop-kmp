@@ -5,18 +5,21 @@ package io.everytech.everyshop.config
  * 
  * Credentials are loaded from local.properties at build time via BuildConfig.
  * Never commit API credentials to version control.
+ * 
+ * To configure for your store:
+ * 1. Add your store domain and token to local.properties
+ * 2. Rebuild the app
  */
-object ShopifyConfig {
-    /** Shopify store domain (e.g., "toys.everyluxe.co") */
-    const val STORE_DOMAIN = "toys.everyluxe.co"
+expect object ShopifyConfig {
+    /** Shopify store domain (e.g., "your-store.myshopify.com") */
+    val STORE_DOMAIN: String
     
-    /** Storefront API access token (injected from BuildConfig on Android) */
-    const val STOREFRONT_TOKEN = "e21ae310b45619780f35bdba9189ee26"
+    /** Storefront API access token */
+    val STOREFRONT_TOKEN: String
     
     /** API version */
-    const val API_VERSION = "2025-01"
+    val API_VERSION: String
     
     /** GraphQL endpoint URL */
     val storefrontApiUrl: String
-        get() = "https://$STORE_DOMAIN/api/$API_VERSION/graphql.json"
 }

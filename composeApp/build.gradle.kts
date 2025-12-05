@@ -76,11 +76,11 @@ kotlin {
 }
 
 android {
-    namespace = "io.everytech.every_app"
+    namespace = "io.everytech.everyshop"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "io.everytech.every_app"
+        applicationId = "io.everytech.everyshop"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1

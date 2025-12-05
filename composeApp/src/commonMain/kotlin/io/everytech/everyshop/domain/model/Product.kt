@@ -9,29 +9,25 @@ import kotlinx.serialization.Serializable
 data class Product(
     val id: String,
     val title: String,
-    val description: String,
+    val description: String?,
+    val handle: String,
     val vendor: String?,
+    val productType: String?,
     val images: List<ProductImage>,
     val variants: List<ProductVariant>,
+    val priceRange: PriceRange,
     val availableForSale: Boolean,
     val tags: List<String> = emptyList()
 ) {
     val primaryImage: ProductImage?
         get() = images.firstOrNull()
-    
-    val priceRange: String
-        get() {
-            if (variants.isEmpty()) return ""
-            val prices = variants.map { it.price.toDouble() }
-            val min = prices.minOrNull() ?: 0.0
-            val max = prices.maxOrNull() ?: 0.0
-            return if (min == max) {
-                "${variants.first().price.currencyCode} $min"
-            } else {
-                "${variants.first().price.currencyCode} $min - $max"
-            }
-        }
 }
+
+@Serializable
+data class PriceRange(
+    val minVariantPrice: Money,
+    val maxVariantPrice: Money
+)
 
 @Serializable
 data class ProductImage(

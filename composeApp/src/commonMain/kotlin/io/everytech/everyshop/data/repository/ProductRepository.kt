@@ -8,6 +8,7 @@ import io.everytech.everyshop.util.Result
 
 interface ProductRepository {
     suspend fun getCollections(): Result<List<Collection>>
+    suspend fun getProducts(): Result<List<Product>>
     suspend fun getProductsByCollection(collectionHandle: String): Result<List<Product>>
 }
 
@@ -20,6 +21,16 @@ class ProductRepositoryImpl(
             is Result.Success -> {
                 val collections = result.data.data.collections.edges.map { it.node.toDomain() }
                 Result.Success(collections)
+            }
+            is Result.Error -> result
+        }
+    }
+    
+    override suspend fun getProducts(): Result<List<Product>> {
+        return when (val result = apiClient.getProducts()) {
+            is Result.Success -> {
+                val products = result.data.data.products.edges.map { edge -> edge.node.toDomain() }
+                Result.Success(products)
             }
             is Result.Error -> result
         }

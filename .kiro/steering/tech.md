@@ -10,9 +10,11 @@
 
 ### Frameworks
 - **Compose Multiplatform** 1.9.1 - UI framework for shared UI code
-- **Material 3** - Design system foundation
+- **Material 3** - Design system foundation (experimental APIs are acceptable, use `@OptIn(ExperimentalMaterial3Api::class)`)
 - **Kotlin Coroutines** - Asynchronous programming
 - **Kotlinx Serialization** 1.7.3 - JSON parsing
+- **Ktor Client** 3.0.3 - HTTP client for API calls
+- **Coil** 3.0.4 - Image loading library
 
 ### Architecture Libraries
 - **Jetpack Lifecycle** 2.9.5 - ViewModel and lifecycle management
@@ -50,6 +52,12 @@ Open `iosApp/iosApp.xcodeproj` in Xcode and build from there, or use IDE run con
 
 ## Project Configuration
 
-- Package namespace: `io.everytech.every_app`
-- Application ID: `io.everytech.every_app`
+- Package namespace: `io.everytech.everyshop`
+- Application ID: `io.everytech.everyshop`
 - JVM Target: Java 11
+
+## Development Guidelines
+
+- Experimental Material 3 APIs are acceptable - use `@OptIn(ExperimentalMaterial3Api::class)` annotation
+- Use BuildConfig for sensitive configuration (API keys, tokens)
+- Store local configuration in `local.properties` (not committed to git)

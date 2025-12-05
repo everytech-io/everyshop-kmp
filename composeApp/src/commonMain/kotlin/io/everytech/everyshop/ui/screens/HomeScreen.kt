@@ -17,6 +17,7 @@ import io.everytech.everyshop.domain.model.Collection
 import io.everytech.everyshop.ui.state.UiState
 import io.everytech.everyshop.ui.viewmodel.HomeViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     onCollectionClick: (String) -> Unit,

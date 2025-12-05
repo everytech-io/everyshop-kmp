@@ -11,7 +11,9 @@ composeApp/src/
 
 ## Package Structure
 
-All code lives under `io.everytech.every_app` with the following organization:
+All code lives under `io.everytech.everyshop` with the following organization:
+
+**Note:** It's acceptable to use experimental Material 3 APIs. Add `@OptIn(ExperimentalMaterial3Api::class)` annotations where needed.
 
 ### `/data` - Data Layer
 - **`/data/models`** - Data models and DTOs (App, EverySpecScreen, etc.)

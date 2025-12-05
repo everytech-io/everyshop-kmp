@@ -21,11 +21,26 @@ fun ProductNode.toDomain() = Product(
     id = id,
     title = title,
     description = description,
+    handle = handle ?: id,
     vendor = vendor,
+    productType = productType,
     availableForSale = availableForSale,
     tags = tags,
+    priceRange = priceRange?.toDomain() ?: run {
+        // Fallback: calculate from variants if priceRange is not provided
+        val prices = variants.edges.map { it.node.price }
+        PriceRange(
+            minVariantPrice = prices.minByOrNull { it.amount.toDoubleOrNull() ?: 0.0 }?.toDomain() ?: Money("0", "USD"),
+            maxVariantPrice = prices.maxByOrNull { it.amount.toDoubleOrNull() ?: 0.0 }?.toDomain() ?: Money("0", "USD")
+        )
+    },
     images = images.edges.map { it.node.toDomain() },
     variants = variants.edges.map { it.node.toDomain() }
+)
+
+fun PriceRangeNode.toDomain() = PriceRange(
+    minVariantPrice = minVariantPrice.toDomain(),
+    maxVariantPrice = maxVariantPrice.toDomain()
 )
 
 fun ImageNode.toDomain() = ProductImage(

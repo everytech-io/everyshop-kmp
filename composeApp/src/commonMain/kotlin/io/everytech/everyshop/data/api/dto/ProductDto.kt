@@ -13,6 +13,16 @@ data class ProductsData(
 )
 
 @Serializable
+data class AllProductsResponse(
+    val data: AllProductsData
+)
+
+@Serializable
+data class AllProductsData(
+    val products: ProductConnection
+)
+
+@Serializable
 data class CollectionWithProducts(
     val products: ProductConnection
 )
@@ -31,12 +41,21 @@ data class ProductEdge(
 data class ProductNode(
     val id: String,
     val title: String,
-    val description: String,
+    val description: String? = null,
+    val handle: String? = null,
     val vendor: String? = null,
+    val productType: String? = null,
     val availableForSale: Boolean,
     val tags: List<String> = emptyList(),
+    val priceRange: PriceRangeNode? = null,
     val images: ImageConnection,
     val variants: VariantConnection
+)
+
+@Serializable
+data class PriceRangeNode(
+    val minVariantPrice: MoneyNode,
+    val maxVariantPrice: MoneyNode
 )
 
 @Serializable

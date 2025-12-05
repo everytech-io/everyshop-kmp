@@ -1,6 +1,7 @@
 package io.everytech.everyshop.data.api
 
 import io.everytech.everyshop.config.ShopifyConfig
+import io.everytech.everyshop.data.api.dto.AllProductsResponse
 import io.everytech.everyshop.data.api.dto.CollectionsResponse
 import io.everytech.everyshop.data.api.dto.ProductsResponse
 import io.everytech.everyshop.util.Result
@@ -61,6 +62,81 @@ class ShopifyApiClient {
             Result.Success(response.body<CollectionsResponse>())
         } catch (e: Exception) {
             Result.Error(e, "Failed to fetch collections: ${e.message}")
+        }
+    }
+    
+    /**
+     * Get all products.
+     */
+    suspend fun getProducts(first: Int = 50): Result<AllProductsResponse> {
+        return try {
+            val query = """
+                query {
+                  products(first: $first) {
+                    edges {
+                      node {
+                        id
+                        title
+                        description
+                        handle
+                        vendor
+                        productType
+                        availableForSale
+                        tags
+                        priceRange {
+                          minVariantPrice {
+                            amount
+                            currencyCode
+                          }
+                          maxVariantPrice {
+                            amount
+                            currencyCode
+                          }
+                        }
+                        images(first: 5) {
+                          edges {
+                            node {
+                              url
+                              altText
+                            }
+                          }
+                        }
+                        variants(first: 10) {
+                          edges {
+                            node {
+                              id
+                              title
+                              availableForSale
+                              price {
+                                amount
+                                currencyCode
+                              }
+                              selectedOptions {
+                                name
+                                value
+                              }
+                              image {
+                                url
+                                altText
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+            """.trimIndent()
+            
+            val response = httpClient.post(ShopifyConfig.storefrontApiUrl) {
+                contentType(ContentType.Application.Json)
+                header("X-Shopify-Storefront-Access-Token", ShopifyConfig.STOREFRONT_TOKEN)
+                setBody(mapOf("query" to query))
+            }
+            
+            Result.Success(response.body<AllProductsResponse>())
+        } catch (e: Exception) {
+            Result.Error(e, "Failed to fetch products: ${e.message}")
         }
     }
     
