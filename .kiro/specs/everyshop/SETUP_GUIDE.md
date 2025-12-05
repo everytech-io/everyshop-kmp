@@ -174,43 +174,33 @@ android {
 
 ## Part 3: MCP Server Setup (AI-Assisted Development)
 
-### Step 9: Configure Shopify MCP Server
+### Step 9: Shopify MCP Server Status
 
-The Shopify MCP server enables AI assistants (Kiro, Claude, Cursor) to interact with your Shopify store during development.
+⚠️ **Note:** A dedicated Shopify MCP server is not currently available in the MCP ecosystem. 
 
-Create/update `.kiro/settings/mcp.json`:
+**Alternative Approaches:**
 
-```json
-{
-  "mcpServers": {
-    "shopify": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-shopify"],
-      "env": {
-        "SHOPIFY_STORE_DOMAIN": "your-store.myshopify.com",
-        "SHOPIFY_STOREFRONT_ACCESS_TOKEN": "shpat_xxxxxxxxxxxxxxxxxxxxx",
-        "SHOPIFY_ADMIN_ACCESS_TOKEN": "shpat_xxxxxxxxxxxxxxxxxxxxx"
-      },
-      "disabled": false,
-      "autoApprove": [
-        "shopify_get_products",
-        "shopify_get_collections",
-        "shopify_search_products"
-      ]
-    }
-  }
-}
+1. **Direct API Testing**: Use curl or Postman to test Shopify API queries during development
+2. **Custom MCP Server**: Build a custom MCP server for your Shopify store (advanced)
+3. **AI Context**: Provide Shopify API documentation to AI assistants directly
+
+**Test Your API Connection:**
+
+```bash
+curl -X POST \
+  https://your-store.myshopify.com/api/2025-01/graphql.json \
+  -H "Content-Type: application/json" \
+  -H "X-Shopify-Storefront-Access-Token: your_token" \
+  -d '{"query": "{ shop { name } }"}'
 ```
 
-### Step 10: Test MCP Connection
+### Step 10: Alternative AI Development Workflow
 
-In Kiro, you can now use MCP tools:
+Without MCP, you can still get AI assistance by:
 
-```
-Ask Kiro: "Use the Shopify MCP to fetch my first 10 products"
-```
-
-The AI will use the MCP server to query your store and show you the results.
+1. **Share API Responses**: Copy API responses into your AI assistant for analysis
+2. **Reference Documentation**: Point AI to Shopify's GraphQL documentation
+3. **Code Generation**: Ask AI to generate API client code based on GraphQL schemas
 
 ## Part 4: Development Setup
 
